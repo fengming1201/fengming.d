@@ -1,0 +1,13 @@
+[Unit]
+Description=DeepSeek Harness Web UI (user, nvm wrapper)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/lshm
+ExecStart=/home/lshm/.local/bin/dsh-web-wrapper.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
