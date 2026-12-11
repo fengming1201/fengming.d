@@ -55,7 +55,14 @@ WantedBy=default.target
 
 ```bash
 systemctl --user daemon-reload
+
 systemctl --user enable --now dsh-web
+
+systemctl --user status --now dsh-web
+
+systemctl --user restart dsh-web
+
+systemctl --user stop --now dsh-web
 ```
 
 这个方案里，`nvm.sh` 会自己把对应版本的 node bin 加到 PATH，所以 Node 升级后只需保证 `dsh` 仍在新版本里安装过即可，不用改 systemd 文件。
@@ -118,7 +125,7 @@ ss -lntp | grep 3080
 配置好之后，再配合你之前的 SSH 本地端口转发：
 
 ```powershell
-ssh -N -L 3080:127.0.0.1:3080 lshm@<VM_IP>
+ssh -L 3080:127.0.0.1:3080 lshm@<VM_IP>
 ```
 
 Windows 浏览器访问 `http://127.0.0.1:3080/?token=iAA8kYgc3qDBbkqq7Yd39hiNicd0u_YCydqfdWyQL6g` 即可，全程 dsh 只监听虚拟机内的 `127.0.0.1`。

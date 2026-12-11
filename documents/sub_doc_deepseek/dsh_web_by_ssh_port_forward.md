@@ -367,6 +367,24 @@ dsh web
 
 ```text
 http://127.0.0.1:3080
+
+有报错：
+
+
+
+解决
+```
+~/.dsh/profiles/web/cordis.patch.yml
+```
+- id: webserver
+  config:
+    host: 127.0.0.1
+    port: !!js ctx.webStartup.port ?? 3080
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+
 ```
 
 ### Windows 宿主机中
